@@ -1,0 +1,70 @@
+{
+  "agents": [
+    {
+      "id": "main",
+      "role_kind": "orchestrator",
+      "task_type": "dev_design",
+      "domain_tags": ["dev", "global"],
+      "capabilities": ["planning", "routing", "synthesis"],
+      "consumers": ["main", "global"],
+      "heartbeat_enabled": true,
+      "heartbeat_interval_minutes": 30,
+      "project_file": "PROJECTS/dev/openclaw-system/STATUS.md"
+    },
+    {
+      "id": "dev-expert-arch",
+      "role_kind": "specialist",
+      "task_type": "dev_design",
+      "domain_tags": ["dev"],
+      "capabilities": ["architecture", "boundary-design", "system-design"],
+      "consumers": ["main", "dev-expert-arch", "tag:dev"],
+      "heartbeat_enabled": true,
+      "heartbeat_interval_minutes": 120,
+      "project_file": "PROJECTS/dev/openclaw-system/STATUS.md"
+    },
+    {
+      "id": "dev-expert-code",
+      "role_kind": "specialist",
+      "task_type": "dev_implementation",
+      "domain_tags": ["dev"],
+      "capabilities": ["implementation", "refactor", "tests"],
+      "consumers": ["main", "dev-expert-code", "tag:dev"],
+      "heartbeat_enabled": true,
+      "heartbeat_interval_minutes": 120,
+      "project_file": "PROJECTS/dev/openclaw-system/STATUS.md"
+    },
+    {
+      "id": "dev-expert-ops",
+      "role_kind": "specialist",
+      "task_type": "dev_ops",
+      "domain_tags": ["dev"],
+      "capabilities": ["operations", "deploy", "logs"],
+      "consumers": ["main", "dev-expert-ops", "tag:dev"],
+      "heartbeat_enabled": true,
+      "heartbeat_interval_minutes": 360,
+      "project_file": "PROJECTS/dev/openclaw-system/STATUS.md"
+    },
+    {
+      "id": "finance-agent",
+      "role_kind": "domain-agent",
+      "task_type": "finance_research",
+      "domain_tags": ["finance"],
+      "capabilities": ["research", "tracking", "risk-summary"],
+      "consumers": ["finance-agent", "tag:finance"],
+      "heartbeat_enabled": true,
+      "heartbeat_interval_minutes": 360,
+      "project_file": "PROJECTS/finance/a-share/RESEARCH.md"
+    },
+    {
+      "id": "education-agent",
+      "role_kind": "domain-agent",
+      "task_type": "education_planning",
+      "domain_tags": ["education"],
+      "capabilities": ["planning", "tracking", "learning-support"],
+      "consumers": ["education-agent", "tag:education"],
+      "heartbeat_enabled": true,
+      "heartbeat_interval_minutes": 360,
+      "project_file": "PROJECTS/education/family-learning/PLAN.md"
+    }
+  ]
+}

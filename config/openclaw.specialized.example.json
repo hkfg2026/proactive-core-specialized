@@ -1,0 +1,66 @@
+{
+  "plugins": {
+    "slots": {
+      "memory": "memory-core",
+      "contextEngine": "legacy"
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "deny": [
+      "browser",
+      "cron",
+      "sessions_send",
+      "sessions_spawn"
+    ]
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "./workspace"
+    },
+    "list": [
+      {
+        "id": "main",
+        "tools": {
+          "profile": "coding",
+          "deny": ["browser", "cron", "sessions_send", "sessions_spawn"]
+        }
+      },
+      {
+        "id": "dev-expert-arch",
+        "tools": {
+          "profile": "coding",
+          "deny": ["browser", "cron", "sessions_send", "sessions_spawn"]
+        }
+      },
+      {
+        "id": "dev-expert-code",
+        "tools": {
+          "profile": "coding",
+          "deny": ["browser", "cron", "sessions_send", "sessions_spawn"]
+        }
+      },
+      {
+        "id": "dev-expert-ops",
+        "tools": {
+          "profile": "coding",
+          "deny": ["browser", "cron", "sessions_send", "sessions_spawn"]
+        }
+      },
+      {
+        "id": "finance-agent",
+        "tools": {
+          "profile": "minimal",
+          "deny": ["browser", "cron", "sessions_send", "sessions_spawn"]
+        }
+      },
+      {
+        "id": "education-agent",
+        "tools": {
+          "profile": "minimal",
+          "deny": ["browser", "cron", "sessions_send", "sessions_spawn"]
+        }
+      }
+    ]
+  }
+}

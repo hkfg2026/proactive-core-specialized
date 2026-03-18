@@ -1,0 +1,13 @@
+# 由 scripts/generate_heartbeat_schedule.py 根据 AGENT-REGISTRY/agents.json 生成
+0-59/30 * * * * cd /path/to/proactive-core-specialized && /usr/bin/python3 scripts/heartbeat_runner.py --agent main >> /tmp/proactive_main.log 2>&1
+5 */2 * * * cd /path/to/proactive-core-specialized && /usr/bin/python3 scripts/heartbeat_runner.py --agent dev-expert-arch >> /tmp/proactive_dev-expert-arch.log 2>&1
+10 */2 * * * cd /path/to/proactive-core-specialized && /usr/bin/python3 scripts/heartbeat_runner.py --agent dev-expert-code >> /tmp/proactive_dev-expert-code.log 2>&1
+15 */6 * * * cd /path/to/proactive-core-specialized && /usr/bin/python3 scripts/heartbeat_runner.py --agent dev-expert-ops >> /tmp/proactive_dev-expert-ops.log 2>&1
+20 */6 * * * cd /path/to/proactive-core-specialized && /usr/bin/python3 scripts/heartbeat_runner.py --agent finance-agent >> /tmp/proactive_finance-agent.log 2>&1
+25 */6 * * * cd /path/to/proactive-core-specialized && /usr/bin/python3 scripts/heartbeat_runner.py --agent education-agent >> /tmp/proactive_education-agent.log 2>&1
+
+# 每天聚合一次 self-improve 候选并刷新索引
+10 2 * * * cd /path/to/proactive-core-specialized && SELF_IMPROVING_XT_HOME=/path/to/self-improving-xt /usr/bin/python3 scripts/maintain_self_improve.py >> /tmp/proactive_self_improve.log 2>&1
+
+# 每天巡检一次 self-improve 健康；达到 critical 时返回非零退出码
+20 2 * * * cd /path/to/proactive-core-specialized && SELF_IMPROVING_XT_HOME=/path/to/self-improving-xt /usr/bin/python3 scripts/doctor_self_improve.py --alerts-only --fail-on critical >> /tmp/proactive_self_improve_doctor.log 2>&1

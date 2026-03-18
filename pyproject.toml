@@ -1,0 +1,8 @@
+[project]
+name = "openclaw-proactive-core-specialized"
+version = "0.1.0"
+description = "Specialized proactive workspace layer for OpenClaw"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
