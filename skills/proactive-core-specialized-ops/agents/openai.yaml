@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proactive Core Specialized Ops"
+  short_description: "Maintain proactive heartbeat and routing flows."
+  default_prompt: "Use $proactive-core-specialized-ops to maintain heartbeat, routing, dispatch, and self-improve operations in this repo."

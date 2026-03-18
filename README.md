@@ -205,3 +205,32 @@ python3 scripts/maintain_self_improve.py
 - 浏览器控制
 - agent 自建 cron
 - 自动修改长期记忆（需显式晋升）
+
+## Codex Skill
+
+仓库内附带可安装的 Codex skill：
+
+- `skills/proactive-core-specialized-ops`
+
+安装方式：
+
+```bash
+python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo hkfg2026/proactive-core-specialized \
+  --path skills/proactive-core-specialized-ops
+```
+
+安装后重启 Codex。
+
+维护这份 skill 时，最少同步这几类内容：
+
+- 心跳、registry、dispatch、doctor 或 cron 入口变化时，更新 `skills/proactive-core-specialized-ops/SKILL.md`
+- 关键命令、环境变量或目录布局变化时，更新 `skills/proactive-core-specialized-ops/references/workflow.md`
+- 改完后执行：
+
+```bash
+python ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py skills/proactive-core-specialized-ops
+python ~/.codex/skills/.system/skill-creator/scripts/generate_openai_yaml.py \
+  skills/proactive-core-specialized-ops \
+  --interface default_prompt="Use \$proactive-core-specialized-ops to maintain heartbeat, routing, dispatch, and self-improve operations in this repo."
+```
